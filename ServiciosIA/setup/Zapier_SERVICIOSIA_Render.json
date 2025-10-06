@@ -1,0 +1,35 @@
+{
+  "name": "ServiciosIA Render Flow",
+  "steps": [
+    {
+      "step": 1,
+      "app": "Stripe",
+      "event": "Checkout Session Completed"
+    },
+    {
+      "step": 2,
+      "app": "Filter",
+      "event": "Ensure metadata.job_id"
+    },
+    {
+      "step": 3,
+      "app": "Google Drive",
+      "event": "Save uploaded file"
+    },
+    {
+      "step": 4,
+      "app": "Webhook",
+      "event": "POST to https://serviciosia.com/upload (file, job_id, email)"
+    },
+    {
+      "step": 5,
+      "app": "Gmail",
+      "event": "Send email to customer with result"
+    },
+    {
+      "step": 6,
+      "app": "Telegram",
+      "event": "Notify admin"
+    }
+  ]
+}

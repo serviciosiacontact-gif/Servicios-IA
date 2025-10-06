@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: serviciosia-web
+    env: python
+    plan: free
+    buildCommand: "pip install -r app/requirements.txt"
+    startCommand: "python app/webhook_stripe_revolut.py"

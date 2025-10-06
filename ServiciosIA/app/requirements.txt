@@ -1,0 +1,13 @@
+flask
+stripe
+pydrive2
+python-telegram-bot==13.15
+reportlab
+ffmpeg-python
+requests
+python-dotenv
+pandas
+schedule
+openai
+whisper
+torch

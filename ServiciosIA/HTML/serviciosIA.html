@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Optimizer Pro - Potencia tu contenido con IA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0a2463;
+            --secondary-blue: #1e3a8a;
+            --accent-blue: #3b82f6;
+            --light-blue: #60a5fa;
+            --text-white: #ffffff;
+            --light-bg: #1e40af;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --hover-effect: rgba(255, 255, 255, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-white);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 50%, var(--light-blue) 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 20px 0;
+            background-color: rgba(10, 36, 99, 0.9);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--light-blue));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .brand-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .brand-text p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--light-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(59, 130, 246, 0.5);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid var(--accent-blue);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--hover-effect);
+            border-color: var(--accent-blue);
+        }
+        
+        .btn-disabled {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.5);
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(30, 64, 175, 0.4) 0%, rgba(10, 36, 99, 0.8) 100%);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ffffff, #a5b4fc);
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--light-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .service-card p {
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+        
+        /* Upload Section */
+        .upload-section {
+            padding: 80px 0;
+            text-align: center;
+            background: rgba(10, 36, 99, 0.5);
+        }
+        
+        .upload-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        .upload-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+        }
+        
+        .upload-text {
+            margin-bottom: 30px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-label {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: var(--accent-blue);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .file-label:hover {
+            background-color: var(--light-blue);
+            transform: translateY(-2px);
+        }
+        
+        .login-required {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-blue);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+        
+        .testimonial-slide {
+            display: none;
+            padding: 40px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+        
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--light-blue);
+        }
+        
+        /* Form Section */
+        .form-section {
+            padding: 80px 0;
+            background: rgba(10, 36, 99, 0.5);
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Social Section */
+        .social-section {
+            padding: 60px 0;
+            background: rgba(10, 36, 99, 0.7);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 25px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            min-width: 120px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .social-link i {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .social-link span {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Colores específicos para cada red social */
+        .social-link.instagram:hover {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+
+        .social-link.tiktok:hover {
+            background: linear-gradient(45deg, #000000, #00f2ea, #ff0050);
+        }
+
+        .social-link.linkedin:hover {
+            background-color: #0077B5;
+        }
+
+        .social-link.reddit:hover {
+            background-color: #FF4500;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 50px 0 30px;
+            background-color: rgba(10, 36, 99, 0.9);
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .footer-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-blue);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                gap: 15px;
+            }
+            
+            .social-link {
+                min-width: 100px;
+                padding: 20px 15px;
+            }
+            
+            .social-link i {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>AI Optimizer Pro</h1>
+                        <p>Potencia tu contenido con Inteligencia Artificial</p>
+                    </div>
+                </div>
+                <div class="header-buttons">
+                    <a href="#formulario" class="btn btn-secondary" id="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </a>
+                    <a href="#subir-archivo" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Prueba Gratuita
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Optimiza tu CV, Subtítulos y Descripciones con IA</h1>
+            <p>Ahorra tiempo y aumenta tus resultados con nuestras herramientas inteligentes. Consigue más entrevistas, más visualizaciones y más ventas.</p>
+            <div class="hero-buttons">
+                <a href="#servicios" class="btn btn-primary">
+                    <i class="fas fa-star"></i> Conoce Nuestros Servicios
+                </a>
+                <a href="#subir-archivo" class="btn btn-secondary">
+                    <i class="fas fa-play-circle"></i> Comenzar Ahora
+                </a>
+                <a href="https://ejemplo.com/recursos" target="_blank" class="btn btn-outline">
+                    <i class="fas fa-external-link-alt"></i> Ver Recursos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios</h2>
+                <p>Descubre cómo nuestra IA puede transformar tu contenido en minutos</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>CVs Optimizados</h3>
+                    <p>Transforma tu CV en un documento profesional listo para enviar a cualquier empresa. Destaca entre cientos de candidatos.</p>
+                    <a href="#subir-archivo" class="btn btn-outline">Probar Gratis</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-closed-captioning"></i>
+                    </div>
+                    <h3>Subtítulos Automáticos</h3>
+                    <p>Obtén subtítulos automáticos en segundos, exporta en SRT, TXT y recibe un resumen de tu vídeo.</p>
+                    <a href="#subir-archivo" class="btn btn-outline">Probar Gratis</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Descripciones E-commerce</h3>
+                    <p>Optimiza títulos, bullets y descripciones automáticamente y aumenta conversiones y SEO.</p>
+                    <a href="#subir-archivo" class="btn btn-outline">Probar Gratis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="subir-archivo">
+        <div class="container">
+            <div class="upload-container">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="upload-text">
+                    <h3>Sube tu archivo para comenzar</h3>
+                    <p>Selecciona tu CV, video o descripción de producto y obtén resultados en minutos</p>
+                </div>
+                
+                <div class="login-required" id="login-required-message">
+                    <p><i class="fas fa-info-circle"></i> Para subir archivos, primero debes <a href="#formulario" style="color: var(--light-blue); text-decoration: underline;">iniciar sesión</a></p>
+                </div>
+                
+                <input type="file" id="file-upload" class="file-input" disabled>
+                <label for="file-upload" class="file-label btn-disabled" id="file-label">
+                    <i class="fas fa-file-upload"></i> Seleccionar Archivo
+                </label>
+                <p id="file-name">No se ha seleccionado ningún archivo</p>
+                <a href="#" class="btn btn-primary btn-disabled" id="process-btn">
+                    <i class="fas fa-cogs"></i> Procesar con IA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lo que dicen nuestros clientes</h2>
+                <p>Miles de profesionales ya han transformado su contenido con nuestra IA</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-slide active">
+                    <p class="testimonial-text">"Gracias a esta IA, mi CV pasó de ser ignorado a recibir entrevistas en menos de una semana. Increíble herramienta."</p>
+                    <p class="testimonial-author">- Juan Pérez, Diseñador UX</p>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"Ahorré más de 5 horas subtitulando mis vídeos de YouTube. Ahora puedo dedicarme a crear contenido en lugar de transcribir."</p>
+                    <p class="testimonial-author">- María González, Creadora de Contenido</p>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"Las descripciones de mis productos ahora convierten mucho mejor. Mis ventas aumentaron un 30% en el primer mes."</p>
+                    <p class="testimonial-author">- Pedro López, Emprendedor E-commerce</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section" id="formulario">
+        <div class="container">
+            <div class="section-title">
+                <h2>Iniciar Sesión / Registrarse</h2>
+                <p>Completa el formulario para acceder a todas las funciones</p>
+            </div>
+            <div class="form-container">
+                <form id="contact-form" action="https://formsubmit.co/serviciosiacontact@gmail.com" method="POST">
+                    <!-- Campos ocultos para FormSubmit -->
+                    <input type="hidden" name="_subject" value="Nuevo registro desde AI Optimizer Pro">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_next" value="#">
+                    
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Tu nombre completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="servicio">Servicio de interés</label>
+                        <select id="servicio" name="servicio" class="form-control" required>
+                            <option value="" disabled selected>Selecciona un servicio</option>
+                            <option value="cv">Optimización de CV</option>
+                            <option value="subtitulos">Subtítulos automáticos</option>
+                            <option value="ecommerce">Descripciones E-commerce</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje adicional (opcional)</label>
+                        <textarea id="mensaje" name="mensaje" class="form-control" placeholder="Cuéntanos más sobre tus necesidades..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Enviar Solicitud
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Redes Sociales -->
+    <section class="social-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Síguenos en Redes Sociales</h2>
+                <p>Mantente conectado y descubre contenido exclusivo</p>
+            </div>
+            <div class="social-links">
+                <a href="https://instagram.com/tuusuario" target="_blank" class="social-link instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://tiktok.com/@tuusuario" target="_blank" class="social-link tiktok">
+                    <i class="fab fa-tiktok"></i>
+                    <span>TikTok</span>
+                </a>
+                <a href="https://linkedin.com/in/tuusuario" target="_blank" class="social-link linkedin">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://reddit.com/user/tuusuario" target="_blank" class="social-link reddit">
+                    <i class="fab fa-reddit"></i>
+                    <span>Reddit</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo-container">
+                    <div class="logo">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>AI Optimizer Pro</h1>
+                        <p>Transformando contenido con IA</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-home"></i> Inicio</a>
+                    <a href="#servicios"><i class="fas fa-cogs"></i> Servicios</a>
+                    <a href="https://ejemplo.com/precios" target="_blank"><i class="fas fa-dollar-sign"></i> Precios</a>
+                    <a href="https://ejemplo.com/blog" target="_blank"><i class="fas fa-blog"></i> Blog</a>
+                    <a href="https://ejemplo.com/contacto" target="_blank"><i class="fas fa-envelope"></i> Contacto</a>
+                    <a href="https://ejemplo.com/privacidad" target="_blank"><i class="fas fa-shield-alt"></i> Privacidad</a>
+                </div>
+                <p class="copyright">&copy; 2025 AI Optimizer Pro. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Estado de inicio de sesión
+        let usuarioLogueado = false;
+        
+        // Elementos del DOM
+        const fileInput = document.getElementById('file-upload');
+        const fileName = document.getElementById('file-name');
+        const fileLabel = document.getElementById('file-label');
+        const processBtn = document.getElementById('process-btn');
+        const loginRequiredMessage = document.getElementById('login-required-message');
+        const contactForm = document.getElementById('contact-form');
+
+        // Función para habilitar la subida de archivos
+        function habilitarSubidaArchivos() {
+            fileInput.disabled = false;
+            fileLabel.classList.remove('btn-disabled');
+            fileLabel.classList.add('file-label');
+            processBtn.classList.remove('btn-disabled');
+            loginRequiredMessage.style.display = 'none';
+            usuarioLogueado = true;
+        }
+
+        // Función para deshabilitar la subida de archivos
+        function deshabilitarSubidaArchivos() {
+            fileInput.disabled = true;
+            fileLabel.classList.add('btn-disabled');
+            fileLabel.classList.remove('file-label');
+            processBtn.classList.add('btn-disabled');
+            loginRequiredMessage.style.display = 'block';
+            usuarioLogueado = false;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicialmente deshabilitar la subida de archivos
+            deshabilitarSubidaArchivos();
+            
+            // Testimonial Slider
+            let slides = document.querySelectorAll('.testimonial-slide');
+            let currentSlide = 0;
+            
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 5000);
+            
+            // File Upload
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    fileName.textContent = this.files[0].name;
+                } else {
+                    fileName.textContent = 'No se ha seleccionado ningún archivo';
+                }
+            });
+            
+            // Form Submission
+            contactForm.addEventListener('submit', function(e) {
+                // No prevenir el envío para que funcione con FormSubmit
+                // Simular inicio de sesión exitoso
+                setTimeout(function() {
+                    habilitarSubidaArchivos();
+                    alert('¡Registro exitoso! Ahora puedes subir archivos.');
+                    // Scroll a la sección de subir archivos
+                    document.getElementById('subir-archivo').scrollIntoView({ behavior: 'smooth' });
+                }, 1000);
+            });
+            
+            // Process Button
+            processBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (!usuarioLogueado) {
+                    alert('Por favor, inicia sesión primero para subir archivos.');
+                    document.getElementById('formulario').scrollIntoView({ behavior: 'smooth' });
+                    return;
+                }
+                
+                if (fileInput.files.length === 0) {
+                    alert('Por favor, selecciona un archivo primero.');
+                    return;
+                }
+                alert('Procesando tu archivo con IA... Esto puede tomar unos segundos.');
+                // En un caso real, aquí enviaríamos el archivo al servidor
+            });
+            
+            // Login Button
+            const loginBtn = document.getElementById('login-btn');
+            
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('formulario').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
